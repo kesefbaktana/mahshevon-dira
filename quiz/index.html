@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>מבחן 2 דקות לפני דירה · כסף בקטנה</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;800&family=Frank+Ruhl+Libre:wght@700;900&display=swap" rel="stylesheet">
+<style>
+:root{--g:#173B2D;--g2:#24503D;--g3:#2F5B48;--sage:#8CA695;--sagel:#DCE4D8;--paper:#F1F5EF;--gold:#A68D52}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+html,body{overflow-x:hidden}
+body{background:var(--paper);color:var(--g);font-family:Assistant,Arial,sans-serif;font-size:18px;line-height:1.5}
+.wrap{max-width:560px;margin:0 auto;padding:16px 16px 48px}
+.micro{font-size:9px;letter-spacing:.08em;color:var(--sage);white-space:nowrap;overflow:hidden;border-top:1px solid var(--sage);border-bottom:1px solid var(--sage);padding:2px 0;margin:8px 0}
+h1,h2{font-family:"Frank Ruhl Libre",serif;font-weight:900;text-wrap:balance}
+h1{font-size:36px;line-height:1.1;margin-top:14px}
+h2{font-size:28px;line-height:1.25}
+h2:focus{outline:none}
+h3{font-size:18px;font-weight:800;margin:22px 0 6px}
+p,li{text-wrap:pretty}
+.lead{margin-top:12px}
+.small{font-size:14px;color:#4f5f56;margin-top:12px}
+.card{background:#fff;border:1px solid var(--sagel);border-radius:14px;padding:22px 18px;margin-top:14px}
+#q{min-height:190px;display:flex;flex-direction:column;justify-content:center}
+.hint{font-size:15px;color:#4f5f56;margin-top:8px}
+.prog{display:flex;align-items:center;gap:10px;margin-top:18px;font-size:14px;font-weight:600;color:var(--g2)}
+.bar{flex:1;height:8px;background:var(--sagel);border-radius:8px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--g3);transition:width .35s cubic-bezier(.2,.7,.3,1)}
+.ans{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+button,a.btn{font:inherit;font-weight:800;padding:14px 16px;border-radius:999px;border:1.5px solid var(--g);background:transparent;color:var(--g);cursor:pointer;text-align:center;text-decoration:none;display:block;width:100%}
+button.pri,a.pri{background:var(--g);color:var(--paper)}
+button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+button.link{border:0;width:auto;padding:10px 0;font-weight:600;text-decoration:underline;font-size:16px}
+.start{margin-top:18px}
+ul{padding-inline-start:20px}
+li{margin-top:8px}
+li b{display:block}
+.step{border:2px solid var(--g3);background:#FAFCF9}
+.step a.btn{margin-top:14px}
+.sign{font-family:"Frank Ruhl Libre",serif;font-weight:900;font-size:26px;margin-top:22px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){.bar i{transition:none}}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="micro" aria-hidden="true">כסף בקטנה · סדר בבית · שקט בכיס · כסף בקטנה · סדר בבית · שקט בכיס · כסף בקטנה · סדר בבית · שקט בכיס</div>
+
+  <section id="intro">
+    <h1>מבחן 2 דקות לפני דירה</h1>
+    <p class="lead">10 שאלות של כן ולא. בסוף תדעו מה כבר בדקתם, ומה הדבר הבא לבדוק.</p>
+    <p class="lead">בלי סכומים, בלי שם ובלי טלפון. התשובות נשארות בטלפון שלכם.</p>
+    <button type="button" class="pri start" id="btnStart">מתחילים</button>
+    <p class="small">שניכם כאן? ענו כל אחד לבד, ואז השוו. עניתם אחרת? על זה מדברים קודם.</p>
+  </section>
+
+  <section id="quiz" hidden>
+    <div class="prog"><span id="count"></span><div class="bar" aria-hidden="true"><i id="fill"></i></div></div>
+    <div class="card" id="q"><h2 id="qText" tabindex="-1"></h2><p class="hint" id="qHint"></p></div>
+    <div class="ans">
+      <button type="button" class="pri" id="btnYes">כן</button>
+      <button type="button" id="btnNo">לא, או לא בטוחים</button>
+    </div>
+    <button type="button" class="link" id="btnBack">חזרה לשאלה הקודמת</button>
+  </section>
+
+  <section id="result" hidden>
+    <p class="prog" id="score"></p>
+    <h2 id="rTitle" tabindex="-1" style="margin-top:8px"></h2>
+    <p class="lead" id="rText"></p>
+    <div class="card step">
+      <h3 style="margin-top:0">הצעד הבא, אחד</h3>
+      <p id="rStep"></p>
+      <a class="btn pri" id="rLink" target="_blank" rel="noopener"></a>
+    </div>
+    <div id="gaps"><h3 id="gapsTitle"></h3><ul id="gapList"></ul></div>
+    <p class="small">צלמו מסך, וחזרו למבחן בעוד חודש כדי להשוות.</p>
+    <button type="button" class="link" id="btnAgain">להתחיל מחדש</button>
+  </section>
+
+  <p class="sign">וזה, בקטנה.</p>
+  <p class="small">תוכן כללי, לא ייעוץ אישי. המבחן לא בודק אם תקבלו משכנתא, ולא אומר אם לקנות. המספר 20% הוא הנחה לבדיקה, לא תחזית.</p>
+</main>
+
+<script>
+// QUIZ-START
+var CALC = "https://kesefbaktana.github.io/mahshevon-dira/?src=quiz";
+var INSTA = "https://instagram.com/kesefbaktana";
+// part: today = החודש של היום, home = המספרים של הדירה, us = שניכם. gap = מה לבדוק כשעונים "לא"
+var QUESTIONS = [
+  { part: "today", q: "אתם יודעים כמה נשאר לכם בסוף חודש רגיל?", hint: "מספר שראיתם בדף החשבון, לא תחושה.",
+    gap: "כמה נשאר בסוף חודש", how: "הכנסות פחות הוצאות, ממוצע של 3 חודשים מדף החשבון." },
+  { part: "today", q: "עשיתם פעם סגירת חודש?", hint: "כתבתם מה תכננתם להוציא, מה יצא בפועל, ומה הפער.",
+    gap: "סגירת חודש", how: "תכננו, קרה, פער. חודש אחד מספיק כדי להתחיל." },
+  { part: "today", q: "עברו 3 חודשים בלי מינוס?", hint: "ב-3 החודשים האחרונים, בכל החשבונות.",
+    gap: "3 חודשים בלי מינוס", how: "קודם מוצאים איזו הוצאה חוזרת ומכניסה למינוס." },
+  { part: "home", q: "קבעתם איזה החזר חודשי נוח לכם?", hint: "הסכום שלכם, לא מה שהבנק יאשר.",
+    gap: "ההחזר הנוח", how: "הכנסות, פחות הוצאות בלי שכר הדירה של היום, פחות תוספות של דירה בבעלות וחיסכון. ומשאירים מרווח." },
+  { part: "home", q: "קבעתם כמה להשאיר בצד אחרי הקנייה?", hint: "כסף שלא נכנס להון העצמי.",
+    gap: "כמה להשאיר בצד אחרי הקנייה", how: "כלל אצבע נפוץ: לפחות 3 חודשי הוצאות, כולל ההחזר החדש." },
+  { part: "home", q: "יש לכם הערכה לעלויות סביב הקנייה?", hint: "עורך דין, שמאי, תיווך, ומס רכישה אם יש.",
+    gap: "עלויות סביב הקנייה", how: "רשימה אחת עם סכום ליד כל שורה, גם אם הוא הערכה." },
+  { part: "home", q: "יש לכם סכום לחודש הראשון בדירה?", hint: "הובלה, מכשירים, תיקונים.",
+    gap: "החודש הראשון בדירה", how: "שורה נפרדת, לא מתוך הכסף שנשאר בצד." },
+  { part: "home", q: "בדקתם מה קורה אם ההכנסה יורדת ב-20%?", hint: "עם ההחזר החדש, ובלי חיסכון באותו חודש.",
+    gap: "מבחן החודש הרע", how: "ההכנסה יורדת ב-20% והחיסכון נעצר. עדיין סוגרים חודש?" },
+  { part: "us", q: "השוויתם ביניכם איזה החזר חודשי נוח לכל אחד?", hint: "כל אחד אמר סכום משלו, ואז השוויתם.",
+    gap: "ההחזר שנוח לכל אחד", how: "כל אחד כותב לבד על פתק, ואז משווים." },
+  { part: "us", q: "דיברתם על מה שעשוי לשנות את ההכנסה ב-5 השנים הבאות?", hint: "ילד, לימודים, מעבר עבודה.",
+    gap: "5 השנים הבאות", how: "כל אחד אומר מה הוא רוצה קודם, ורק אחר כך מחפשים דירה." }
+];
+var RESULTS = {
+  today: { title: "מתחילים מהחודש של היום", text: "לפני שמחשבים דירה, צריך לדעת מה קורה בחודש רגיל. זה הבסיס לכל שאר המספרים.",
+    step: "סגירת חודש אחת. במחשבון יש לזה טבלה מוכנה, בחלק 5: תכננו, קרה, פער.", link: "לטבלת סגירת חודש", url: CALC + "#months3" },
+  home: { title: "עכשיו המספרים של הדירה", text: "יש לכם בסיס בחודש של היום. מה שחסר הוא איך החודש ייראה אחרי הקנייה.",
+    step: "20 דקות עם המחשבון \"כמה החזר נוח לנו\", שניכם, עם דפי החשבון.", link: "למחשבון", url: CALC },
+  talk: { title: "עניתם כן על רוב השאלות", text: "זה אומר שבדקתם, לא שהדירה מתאימה לכם. עכשיו בודקים שהמספרים מסתדרים זה עם זה.",
+    step: "רוצים לעבור על זה עם עוד זוג עיניים? יש שיחת היכרות של 20 דקות, בלי עלות ובלי התחייבות. כתבו לי באינסטגרם \"עשיתי את המבחן\", בלי סכומים.", link: "לכתוב לי באינסטגרם", url: INSTA }
+};
+// answers: 10 ערכים, true = כן. הסדר: קודם היום, אחר כך הדירה, ורק אז שיחה
+function resultFor(answers) {
+  var no = { today: 0, home: 0, us: 0 };
+  QUESTIONS.forEach(function (x, i) { if (!answers[i]) no[x.part]++; });
+  if (!answers[0] || !answers[2] || no.today >= 2) return "today";  // בלי "כמה נשאר", או עם מינוס, אין על מה לבנות
+  if (no.home >= 2 || no.today + no.home + no.us >= 4) return "home";
+  return "talk";
+}
+// QUIZ-END
+
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var answers = [], at = 0;
+  function show(id) { ["intro", "quiz", "result"].forEach(function (s) { $(s).hidden = s !== id; }); window.scrollTo(0, 0); }
+  function ask() {
+    var x = QUESTIONS[at];
+    $("count").textContent = "שאלה " + (at + 1) + " מתוך " + QUESTIONS.length;
+    $("fill").style.width = (at / QUESTIONS.length * 100) + "%";
+    $("qText").textContent = x.q;
+    $("qHint").textContent = x.hint;
+    $("btnBack").hidden = at === 0;
+    show("quiz");
+    $("qText").focus({ preventScroll: true });
+  }
+  function answer(v) { answers[at] = v; at++; if (at < QUESTIONS.length) ask(); else finish(); }
+  function finish() {
+    var r = RESULTS[resultFor(answers)], yes = answers.filter(Boolean).length;
+    var gaps = QUESTIONS.filter(function (x, i) { return !answers[i]; });
+    $("score").textContent = "עניתם כן על " + yes + " מתוך " + QUESTIONS.length;
+    $("rTitle").textContent = r.title; $("rText").textContent = r.text; $("rStep").textContent = r.step;
+    $("rLink").textContent = r.link; $("rLink").href = r.url;
+    $("gapsTitle").textContent = "מה נשאר לסגור";
+    $("gaps").hidden = gaps.length === 0;
+    $("gapList").innerHTML = "";
+    gaps.forEach(function (x) {
+      var li = document.createElement("li"), b = document.createElement("b");
+      b.textContent = x.gap; li.appendChild(b); li.appendChild(document.createTextNode(x.how)); $("gapList").appendChild(li);
+    });
+    show("result");
+    $("rTitle").focus({ preventScroll: true });
+  }
+  function restart() { answers = []; at = 0; ask(); }
+  $("btnStart").onclick = restart; $("btnAgain").onclick = restart;
+  $("btnYes").onclick = function () { answer(true); };
+  $("btnNo").onclick = function () { answer(false); };
+  $("btnBack").onclick = function () { if (at > 0) { at--; ask(); } };
+})();
+</script>
+</body>
+</html>
